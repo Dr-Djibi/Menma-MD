@@ -1,0 +1,11 @@
+import{menmacmd as b}from"../lib/menmacmd.js";import{sendOptionButtonsOrReply as S}from"../lib/ui/interactive.js";import{addCamouflage as w,delCamouflage as N,getAllCamouflage as U}from"../Database/camouflage.js";import*as O from"../lib/menmacmd.js";import e from"../lib/styleHelper.js";import{trd as g}from"../lib/i18n.js";b({name:g("camouflage.name")||"camouflage",alias:["camo","disguise"],classe:"owner",react:"\u{1F576}\uFE0F",desc:g("camouflage.desc")||"Cr\xE9e un alias secret pour une commande, utilisable sans pr\xE9fixe."},async(r,$,{repondre:l,is_Owner:L,arg:m,verif_Gp:C,prefixe:o,ms:E})=>{if(!L)return l("\u274C R\xE9serv\xE9 au propri\xE9taire du bot.");const n=m[0]?.toLowerCase();if(!n||n==="list"){const t=await U();if(!t||t.length===0){let a=e.TOP("\u{1F576}\uFE0F CAMOUFLAGE")+`
+`;return a+=e.LINE(`Aucun alias configur\xE9.
+`),a+=e.INTER()+`
+`,a+=e.LINE(`*Usage :*
+`),a+=e.LINE(`\u2022 ${o}camouflage <mot> <cmd> (Global)
+`),a+=e.LINE(`\u2022 ${o}camouflage -g <mot> <cmd> (Groupe local)
+`),a+=e.LINE(`\u2022 ${o}camouflage del <mot>
+`),a+=e.BTM,l(a)}let u=e.TOP("\u{1F576}\uFE0F ALIAS CAMOUFL\xC9S")+`
+`;t.forEach((a,T)=>{const I=a.groupJid?"\u{1F4CD}":"\u{1F310}";u+=e.LINE(`${T+1}. ${I} *${a.alias}* \u2192 ${o}${a.realCommand}
+`)}),u+=e.BTM+e.GENERATED_BY;const p=t.slice(0,8).map(a=>({type:"quick_reply",text:`\u{1F5D1}\uFE0F ${a.alias}`.slice(0,20),id:`${o}camouflage del ${a.alias}`}));return S($,r,{title:"\u{1F576}\uFE0F ALIAS CAMOUFL\xC9S",body:u,fallbackText:u,quoted:E,buttons:p})}if(["del","suppr","delete","rm"].includes(n)){const t=m[1]?.toLowerCase();return t?(await N(t),l(e.STATUS(`Camouflage (${t})`,"\u{1F977}",!1))):l(`\u274C Usage : ${o}camouflage del <mot>`)}let i=!1,d=0,f=1;if(m[0]==="-g"){if(!C)return l("\u274C L'option *-g* n\xE9cessite d'\xEAtre dans un groupe.");i=!0,d=1,f=2}const c=m[d]?.toLowerCase(),s=m[f]?.toLowerCase();if(!c||!s)return l(`\u274C Usage : ${o}camouflage [-g] <mot_secret> <commande_r\xE9elle>`);if(!O.commands.find(t=>t.name===s||t.alias&&t.alias.includes(s)))return l(`\u274C La commande \xAB ${s} \xBB n'existe pas.`);await w(c,s,i?r:null);let A=e.STATUS(`Camouflage (${c})`,"\u{1F977}",!0)+`
+> _Cible: ${o}${s} (${i?"Ce groupe":"Global"})_`;return l(A)});

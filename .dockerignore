@@ -1,0 +1,16 @@
+node_modules
+npm-debug.log
+.git
+.github
+.env
+.env.*
+auth
+data
+temp
+obf_dist
+scratch
+docs
+*.db
+*.db-wal
+*.db-shm
+*.log

@@ -1,0 +1,14 @@
+import{menmacmd as p}from"../lib/menmacmd.js";import{sendOptionButtonsOrReply as d}from"../lib/ui/interactive.js";import T from"axios";import r from"../config.js";import a from"../lib/styleHelper.js";import{getChatbotState as $,updateChatbotState as i}from"../Database/chatbot_db.js";import{trd as o}from"../lib/i18n.js";const y=r.CHATBOT_SERVER_URL||"https://menma-md-web.koyeb.app";async function _(e,u){const s=`${r.CHATBOT_PROMPT} 
+
+ user: ${u}`;try{const t=await T.get(`${y}/serveur/chatbot`,{params:{user_id:e,text:s.trim()},timeout:15e3});if(t.data){if(t.data.timeout)return null;if(t.data.text)return t.data.text}return null}catch(t){return console.error("Erreur liaison serveur IA:",t.message),null}}p({name:o("chatbot.name"),alias:["ia","ai"],react:"\u{1F916}",classe:"IA",desc:o("chatbot.desc")},async(e,u,{arg:s,prefixe:t,repondre:c,ms:b})=>{const l=await $();let n=JSON.parse(l.enabledChats||"[]");if(s&&s.length>0)switch(s[0].toLowerCase()){case"on":return n.includes(e)||(n.push(e),await i({enabledChats:JSON.stringify(n)})),await c(a.STATUS("Chatbot","\u{1F916}",!0));case"all":return await i({globalPm:!0,globalGc:!0}),await c(a.STATUS("Chatbot Global","\u{1F916}",!0));case"gc":return await i({globalGc:!0}),await c(a.STATUS("Chatbot Groupes","\u{1F916}",!0));case"pm":return await i({globalPm:!0}),await c(a.STATUS("Chatbot Priv\xE9","\u{1F916}",!0));case"off":return await i({globalPm:!1,globalGc:!1,enabledChats:"[]"}),await c(a.STATUS("Chatbot","\u{1F916}",!1));case"status":const m=a.TOP(o("chatbot.status_title"))+`
+`+a.LINE(`${o("chatbot.status_gc",{status:l.globalGc?"\u2705":"\u274C"})}
+`)+a.LINE(`${o("chatbot.status_pm",{status:l.globalPm?"\u2705":"\u274C"})}
+`)+a.LINE(`${o("chatbot.status_local",{status:n.includes(e)?"\u2705":"\u274C"})}
+`)+a.BTM;return await c(m)}const h=a.TOP(o("chatbot.config_title"))+`
+`+a.LINE(`${o("chatbot.help_on",{prefixe:t})}
+`)+a.LINE(`${o("chatbot.help_all",{prefixe:t})}
+`)+a.LINE(`${o("chatbot.help_gc",{prefixe:t})}
+`)+a.LINE(`${o("chatbot.help_pm",{prefixe:t})}
+`)+a.LINE(`${o("chatbot.help_off",{prefixe:t})}
+`)+a.LINE(`${o("chatbot.help_status",{prefixe:t})}
+`)+a.BTM;return d(u,e,{title:o("chatbot.config_title"),body:`Groupes : ${l.globalGc?"\u2705":"\u274C"}  \u2022  Priv\xE9 : ${l.globalPm?"\u2705":"\u274C"}  \u2022  Ici : ${n.includes(e)?"\u2705":"\u274C"}`,fallbackText:h,quoted:b,buttons:[{type:"quick_reply",text:"\u2705 Activer ici",id:`${t}chatbot on`},{type:"quick_reply",text:"\u{1F30D} Partout",id:`${t}chatbot all`},{type:"quick_reply",text:"\u{1F465} Groupes",id:`${t}chatbot gc`},{type:"quick_reply",text:"\u{1F4E9} Priv\xE9",id:`${t}chatbot pm`},{type:"quick_reply",text:"\u274C D\xE9sactiver",id:`${t}chatbot off`},{type:"quick_reply",text:"\u{1F4CA} Statut",id:`${t}chatbot status`}]})});export{_ as getAIResponse};
